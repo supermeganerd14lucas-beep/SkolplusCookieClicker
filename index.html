@@ -1,22 +1,21 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cookie Clicker</title>
+<title>Kak-klickaren</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: #21170f;
-    color: white;
+    background: #f5f5f5;
+    color: #333;
     font-family: Arial, sans-serif;
+    transition: background .2s, color .2s;
 }
 
 #leftcol {
@@ -25,26 +24,32 @@ body {
     left: 0;
     width: 60px;
     min-height: 100vh;
-    background: #17110c;
+    background: #e7f0f8;
     z-index: 10;
 }
 
-#leftcol img {
-    display: block;
-}
-
-#leftcol a {
-    text-decoration: none;
-}
+#leftcol img { display: block; }
+#leftcol a { text-decoration: none; }
 
 header {
     text-align: center;
     padding: 25px 10px;
+    position: relative;
 }
 
-h1 {
-    color: #e6b879;
-    margin: 0;
+h1 { color: #555; margin: 0; }
+
+#themeControls {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#themeControls button {
+    min-width: 125px;
 }
 
 .game {
@@ -57,17 +62,19 @@ h1 {
 }
 
 .panel {
-    background: #382719;
-    border: 2px solid #76502e;
-    border-radius: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
     padding: 20px;
     text-align: center;
+    box-shadow: 0 2px 5px #00000010;
 }
 
 .counter {
     font-size: 38px;
     font-weight: bold;
-    color: #ffda91;
+    color: #8b632f;
+    overflow-wrap: anywhere;
 }
 
 .cookie {
@@ -75,45 +82,35 @@ h1 {
     cursor: pointer;
     user-select: none;
     display: inline-block;
-    transition: transform 0.1s;
+    transition: transform .1s;
 }
 
-.cookie:active {
-    transform: scale(0.9);
-}
+.cookie:active { transform: scale(.9); }
 
 button {
-    border: none;
-    border-radius: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
     padding: 10px 15px;
-    background: #b8793e;
-    color: white;
+    background: #f0f0f0;
+    color: #333;
     font-weight: bold;
     cursor: pointer;
     margin: 4px;
 }
 
-button:hover {
-    background: #d39455;
-}
-
-button:disabled {
-    background: #594532;
-    color: #aaa;
-    cursor: not-allowed;
-}
+button:hover { background: #e2e2e2; }
+button:disabled { background: #eee; color: #aaa; cursor: not-allowed; }
 
 .shop-item {
-    background: #493321;
-    border-radius: 10px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 8px;
     padding: 12px;
     margin: 10px 0;
     text-align: left;
 }
 
-.shop-item button {
-    float: right;
-}
+.shop-item button { float: right; }
 
 .shop-item::after {
     content: "";
@@ -122,27 +119,56 @@ button:disabled {
 }
 
 .description {
-    color: #cbb69c;
+    color: #777;
     font-size: 13px;
     margin-top: 5px;
 }
 
-.stat {
-    margin: 8px;
-    color: #e6c9a5;
+.stat { margin: 8px; color: #666; }
+.rebirth-info { color: #9562bd; }
+
+/* MÖRKT LÄGE */
+
+body.dark {
+    background: #21170f;
+    color: white;
 }
 
-.rebirth-info {
-    color: #d8a8ff;
+body.dark #leftcol { background: #17110c; }
+body.dark h1 { color: #e6b879; }
+
+body.dark .panel {
+    background: #382719;
+    border: 2px solid #76502e;
+    box-shadow: none;
 }
+
+body.dark .counter { color: #ffda91; }
+
+body.dark button {
+    background: #b8793e;
+    border: none;
+    color: white;
+}
+
+body.dark button:hover { background: #d39455; }
+body.dark button:disabled { background: #594532; color: #aaa; }
+
+body.dark .shop-item {
+    background: #493321;
+    border: none;
+}
+
+body.dark .description { color: #cbb69c; }
+body.dark .stat { color: #e6c9a5; }
+body.dark .rebirth-info { color: #d8a8ff; }
 
 @media (max-width: 650px) {
-    .game {
-        grid-template-columns: 1fr;
-    }
-
-    .cookie {
-        font-size: 120px;
+    .game { grid-template-columns: 1fr; }
+    .cookie { font-size: 120px; }
+    #themeControls {
+        position: static;
+        margin-top: 12px;
     }
 }
 </style>
@@ -152,68 +178,175 @@ button:disabled {
 
 <div id="leftcol">
     <a href="https://skolplus.se/matematik">
-        <img
-            style="margin-left:10px;margin-top:20px;border-style:none"
-            src="https://skolplus.se/content/images/closeicon.png"
-            alt=""
-        >
-        <img
-            style="margin-left:10px;width:35px;height:auto;margin-top:8px;border-style:none;"
-            src="https://skolplus.se/content/images/skolplus_logo_vert.svg"
-            alt=""
-        >
+        <img style="margin-left:10px;margin-top:20px;border-style:none"
+             src="https://skolplus.se/content/images/closeicon.png" alt="">
+        <img style="margin-left:10px;width:35px;height:auto;margin-top:8px;border-style:none;"
+             src="https://skolplus.se/content/images/skolplus_logo_vert.svg" alt="">
     </a>
 </div>
 
 <header>
-    <h1>🍪 Cookie Clicker</h1>
+    <h1 id="gameTitle">🍪 Kak-klickaren</h1>
+    <div id="themeControls">
+        <button id="themeButton" onclick="toggleDarkMode()">🌙 Mörkt läge</button>
+        <button id="languageButton" onclick="toggleLanguage()">🌐 English</button>
+    </div>
 </header>
 
 <div class="game">
 
     <section class="panel">
-        <div class="counter" id="counter">0 cookies</div>
-        <div class="stat" id="cps">0 cookies per second</div>
-
+        <div class="counter" id="counter">0 kakor</div>
+        <div class="stat" id="cps">0 kakor per sekund</div>
         <div class="cookie" id="cookie" role="button" tabindex="0">🍪</div>
-
-        <div class="stat" id="clickPower">Per click: 1</div>
-        <div class="stat" id="lifetime">Lifetime cookies: 0</div>
-        <div class="stat" id="rebirthCount">Rebirths: 0</div>
-
-        <button onclick="saveGame()">Save game</button>
-        <button onclick="resetSave()">Reset save</button>
-            <div class="description" id="saveStatus">Auto-save enabled</div>
+        <div class="stat" id="clickPower">Per klick: 1</div>
+        <div class="stat" id="lifetime">Totalt bakade kakor: 0</div>
+        <div class="stat" id="rebirthCount">Återfödslar: 0</div>
+        <button onclick="saveGame()" id="saveButton">Spara spel</button>
+        <button onclick="resetSave()" id="resetButton">Radera sparning</button>
+        <div class="description" id="saveStatus">Automatisk sparning aktiverad</div>
     </section>
 
     <section class="panel">
-        <h2>🛒 Cookie Shop</h2>
+        <h2 id="shopTitle">🛒 Kakbutik</h2>
         <div id="shop"></div>
     </section>
 
     <section class="panel">
-        <h2>⚡ Upgrades</h2>
+        <h2 id="upgradeTitle">⚡ Uppgraderingar</h2>
         <div id="upgrades"></div>
     </section>
 
     <section class="panel">
-        <h2>✨ Rebirth</h2>
+        <h2 id="rebirthTitle">✨ Återfödelse</h2>
         <div class="rebirth-info">
-            <p>Reset your cookies and upgrades to gain rebirth points.</p>
-            <p id="rebirthReward">Next rebirth: 0 points</p>
+            <p id="rebirthDescription">Nollställ dina kakor och uppgraderingar för att få återfödelsepoäng.</p>
+            <p id="rebirthReward">Nästa återfödelse: 0 poäng</p>
         </div>
-        <button id="rebirthButton" onclick="rebirth()">Rebirth</button>
-        <div class="description">You need at least 1,000,000 lifetime cookies.</div>
+        <button id="rebirthButton" onclick="rebirth()">Återföds</button>
+        <div class="description" id="rebirthRequirement">Du behöver minst 1 000 000 totalt bakade kakor.</div>
     </section>
 
     <section class="panel">
-        <h2>💎 Rebirth Shop</h2>
+        <h2 id="rebirthShopTitle">💎 Återfödelsebutik</h2>
         <div id="rebirthShop"></div>
     </section>
 
 </div>
 
 <script>
+let language = localStorage.getItem("cookieClickerLanguage") || "sv";
+
+const translations = {
+    sv: {
+        title: "🍪 Kak-klickaren",
+        dark: "🌙 Mörkt läge",
+        light: "☀️ Ljust läge",
+        languageButton: "🌐 English",
+        cookies: "kakor",
+        cps: "kakor per sekund",
+        clickPower: "Per klick: ",
+        lifetime: "Totalt bakade kakor: ",
+        rebirths: "Återfödslar: ",
+        points: "Återfödelsepoäng: ",
+        save: "Spara spel",
+        reset: "Radera sparning",
+        saved: "Spelet har sparats!",
+        autoSave: "Automatisk sparning aktiverad",
+        shop: "🛒 Kakbutik",
+        upgrades: "⚡ Uppgraderingar",
+        rebirth: "✨ Återfödelse",
+        rebirthDescription: "Nollställ dina kakor och uppgraderingar för att få återfödelsepoäng.",
+        nextRebirth: "Nästa återfödelse: ",
+        pointsText: " poäng",
+        rebirthButton: "Återföds",
+        rebirthRequirement: "Du behöver minst 1 000 000 totalt bakade kakor.",
+        rebirthShop: "💎 Återfödelsebutik",
+        bought: "Köpt",
+        confirmReset: "Är du säker på att du vill radera hela din sparning?",
+        buildings: [
+            ["Klickare", "kakor per sekund"],
+            ["Mormor", "kakor per sekund"],
+            ["Bondgård", "kakor per sekund"],
+            ["Gruva", "kakor per sekund"],
+            ["Fabrik", "kakor per sekund"],
+            ["Bank", "kakor per sekund"],
+            ["Tempel", "kakor per sekund"],
+            ["Trollkarlstorn", "kakor per sekund"]
+        ],
+        upgradesList: [
+            "Starkare fingrar",
+            "Dubbelklick",
+            "Superklick",
+            "Megaklick",
+            "Ultraklick"
+        ],
+        upgradeDescription: "kakor per klick",
+        rebirthUpgrades: [
+            ["Permanent x2", "Dubbla all kakproduktion."],
+            ["Permanent x3", "Tredubbla all kakproduktion."],
+            ["Permanent x5", "Fem gånger så mycket kakproduktion."],
+            ["Permanent x10", "Tio gånger så mycket kakproduktion."],
+            ["Permanent x25", "Tjugofem gånger så mycket kakproduktion."]
+        ],
+        confirmRebirth: "Återfödas och börja om?"
+    },
+
+    en: {
+        title: "🍪 Cookie Clicker",
+        dark: "🌙 Dark Mode",
+        light: "☀️ Light Mode",
+        languageButton: "🌐 Svenska",
+        cookies: "cookies",
+        cps: "cookies per second",
+        clickPower: "Per click: ",
+        lifetime: "Total cookies baked: ",
+        rebirths: "Rebirths: ",
+        points: "Rebirth points: ",
+        save: "Save game",
+        reset: "Delete save",
+        saved: "Game saved!",
+        autoSave: "Automatic saving enabled",
+        shop: "🛒 Cookie Shop",
+        upgrades: "⚡ Upgrades",
+        rebirth: "✨ Rebirth",
+        rebirthDescription: "Reset your cookies and upgrades to earn rebirth points.",
+        nextRebirth: "Next rebirth: ",
+        pointsText: " points",
+        rebirthButton: "Rebirth",
+        rebirthRequirement: "You need at least 1,000,000 total cookies baked.",
+        rebirthShop: "💎 Rebirth Shop",
+        bought: "Purchased",
+        confirmReset: "Are you sure you want to delete your entire save?",
+        buildings: [
+            ["Cursor", "cookies per second"],
+            ["Grandma", "cookies per second"],
+            ["Farm", "cookies per second"],
+            ["Mine", "cookies per second"],
+            ["Factory", "cookies per second"],
+            ["Bank", "cookies per second"],
+            ["Temple", "cookies per second"],
+            ["Wizard Tower", "cookies per second"]
+        ],
+        upgradesList: [
+            "Stronger Fingers",
+            "Double Click",
+            "Super Click",
+            "Mega Click",
+            "Ultra Click"
+        ],
+        upgradeDescription: "cookies per click",
+        rebirthUpgrades: [
+            ["Permanent x2", "Double all cookie production."],
+            ["Permanent x3", "Triple all cookie production."],
+            ["Permanent x5", "Five times cookie production."],
+            ["Permanent x10", "Ten times cookie production."],
+            ["Permanent x25", "Twenty-five times cookie production."]
+        ],
+        confirmRebirth: "Rebirth and start over?"
+    }
+};
+
 let cookies = 0;
 let lifetime = 0;
 let totalClicks = 0;
@@ -223,38 +356,64 @@ let clickPower = 1;
 let multiplier = 1;
 
 const buildings = [
-    { name: "Cursor", baseCost: 15, cps: 0.1, owned: 0 },
-    { name: "Grandma", baseCost: 100, cps: 1, owned: 0 },
-    { name: "Farm", baseCost: 1100, cps: 8, owned: 0 },
-    { name: "Mine", baseCost: 12000, cps: 47, owned: 0 },
-    { name: "Factory", baseCost: 130000, cps: 260, owned: 0 },
-    { name: "Bank", baseCost: 1400000, cps: 1400, owned: 0 },
-    { name: "Temple", baseCost: 20000000, cps: 7800, owned: 0 },
-    { name: "Wizard Tower", baseCost: 330000000, cps: 44000, owned: 0 }
+    { baseCost: 15, cps: 0.1, owned: 0 },
+    { baseCost: 100, cps: 1, owned: 0 },
+    { baseCost: 1100, cps: 8, owned: 0 },
+    { baseCost: 12000, cps: 47, owned: 0 },
+    { baseCost: 130000, cps: 260, owned: 0 },
+    { baseCost: 1400000, cps: 1400, owned: 0 },
+    { baseCost: 20000000, cps: 7800, owned: 0 },
+    { baseCost: 330000000, cps: 44000, owned: 0 }
 ];
 
 const upgrades = [
-    { name: "Stronger Fingers", cost: 100, power: 1, bought: false },
-    { name: "Double Click", cost: 1000, power: 2, bought: false },
-    { name: "Super Click", cost: 10000, power: 5, bought: false },
-    { name: "Mega Click", cost: 100000, power: 10, bought: false },
-    { name: "Ultra Click", cost: 1000000, power: 25, bought: false }
+    { cost: 100, power: 1, bought: false },
+    { cost: 1000, power: 2, bought: false },
+    { cost: 10000, power: 5, bought: false },
+    { cost: 100000, power: 10, bought: false },
+    { cost: 1000000, power: 25, bought: false }
 ];
 
 const rebirthUpgrades = [
-    { name: "Permanent x2", cost: 1, description: "Double all cookie production.", bought: false },
-    { name: "Permanent x3", cost: 3, description: "Triple all cookie production.", bought: false },
-    { name: "Permanent x5", cost: 8, description: "Five times cookie production.", bought: false },
-    { name: "Permanent x10", cost: 20, description: "Ten times cookie production.", bought: false },
-    { name: "Permanent x25", cost: 50, description: "Twenty-five times cookie production.", bought: false }
+    { cost: 1, bought: false },
+    { cost: 3, bought: false },
+    { cost: 8, bought: false },
+    { cost: 20, bought: false },
+    { cost: 50, bought: false }
 ];
+
+function t() {
+    return translations[language];
+}
+
+function toggleLanguage() {
+    language = language === "sv" ? "en" : "sv";
+    localStorage.setItem("cookieClickerLanguage", language);
+    document.documentElement.lang = language;
+    update();
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    localStorage.setItem("cookieClickerDarkMode", dark ? "true" : "false");
+
+    update();
+}
+
+function loadTheme() {
+    const dark = localStorage.getItem("cookieClickerDarkMode") === "true";
+    document.body.classList.toggle("dark", dark);
+}
 
 function format(number) {
     if (number >= 1e12) return (number / 1e12).toFixed(2) + "T";
     if (number >= 1e9) return (number / 1e9).toFixed(2) + "B";
     if (number >= 1e6) return (number / 1e6).toFixed(2) + "M";
     if (number >= 1e3) return (number / 1e3).toFixed(2) + "K";
-    return Math.floor(number).toLocaleString();
+    return Math.floor(number).toLocaleString(language === "sv" ? "sv-SE" : "en-US");
 }
 
 function getCPS() {
@@ -264,8 +423,9 @@ function getCPS() {
 }
 
 function clickCookie() {
-    cookies += clickPower * multiplier;
-    lifetime += clickPower * multiplier;
+    const earned = clickPower * multiplier;
+    cookies += earned;
+    lifetime += earned;
     totalClicks++;
     update();
 }
@@ -306,10 +466,10 @@ function buyRebirthUpgrade(index) {
 
     if (rebirthPoints < upgrade.cost || upgrade.bought) return;
 
+    const multipliers = [2, 3, 5, 10, 25];
+
     rebirthPoints -= upgrade.cost;
     upgrade.bought = true;
-
-    const multipliers = [2, 3, 5, 10, 25];
     multiplier *= multipliers[index];
 
     update();
@@ -319,7 +479,6 @@ function rebirth() {
     if (lifetime < 1000000) return;
 
     const reward = Math.floor(Math.sqrt(lifetime / 1000000));
-
     if (reward < 1) return;
 
     rebirthPoints += reward;
@@ -338,16 +497,43 @@ function rebirth() {
 }
 
 function update() {
-    document.getElementById("counter").textContent = format(cookies) + " cookies";
-    document.getElementById("cps").textContent = format(getCPS()) + " cookies per second";
-    document.getElementById("clickPower").textContent = "Per click: " + format(clickPower * multiplier);
-    document.getElementById("lifetime").textContent = "Lifetime cookies: " + format(lifetime);
+    const text = t();
+
+    document.getElementById("gameTitle").textContent = text.title;
+    document.getElementById("themeButton").textContent =
+        document.body.classList.contains("dark") ? text.light : text.dark;
+    document.getElementById("languageButton").textContent = text.languageButton;
+
+    document.getElementById("counter").textContent =
+        format(cookies) + " " + text.cookies;
+
+    document.getElementById("cps").textContent =
+        format(getCPS()) + " " + text.cps;
+
+    document.getElementById("clickPower").textContent =
+        text.clickPower + format(clickPower * multiplier);
+
+    document.getElementById("lifetime").textContent =
+        text.lifetime + format(lifetime);
+
     document.getElementById("rebirthCount").textContent =
-        "Rebirths: " + rebirths + " | Rebirth points: " + rebirthPoints;
+        text.rebirths + rebirths + " | " + text.points + rebirthPoints;
+
+    document.getElementById("saveButton").textContent = text.save;
+    document.getElementById("resetButton").textContent = text.reset;
+    document.getElementById("shopTitle").textContent = text.shop;
+    document.getElementById("upgradeTitle").textContent = text.upgrades;
+    document.getElementById("rebirthTitle").textContent = text.rebirth;
+    document.getElementById("rebirthShopTitle").textContent = text.rebirthShop;
+
+    document.getElementById("rebirthDescription").textContent = text.rebirthDescription;
+    document.getElementById("rebirthRequirement").textContent = text.rebirthRequirement;
+    document.getElementById("rebirthButton").textContent = text.rebirthButton;
 
     const reward = Math.floor(Math.sqrt(lifetime / 1000000));
+
     document.getElementById("rebirthReward").textContent =
-        "Next rebirth: " + reward + " points";
+        text.nextRebirth + reward + text.pointsText;
 
     document.getElementById("rebirthButton").disabled = reward < 1;
 
@@ -359,11 +545,11 @@ function update() {
 
         shop.innerHTML += `
             <div class="shop-item">
-                <strong>${building.name}</strong> x${building.owned}
+                <strong>${text.buildings[index][0]}</strong> x${building.owned}
                 <button ${cookies < cost ? "disabled" : ""} onclick="buyBuilding(${index})">
                     ${format(cost)}
                 </button>
-                <div class="description">${building.cps} cookies per second</div>
+                <div class="description">${building.cps} ${text.buildings[index][1]}</div>
             </div>
         `;
     });
@@ -374,12 +560,12 @@ function update() {
     upgrades.forEach((upgrade, index) => {
         upgradeShop.innerHTML += `
             <div class="shop-item">
-                <strong>${upgrade.name}</strong>
+                <strong>${text.upgradesList[index]}</strong>
                 <button ${cookies < upgrade.cost || upgrade.bought ? "disabled" : ""}
                     onclick="buyUpgrade(${index})">
-                    ${upgrade.bought ? "Bought" : format(upgrade.cost)}
+                    ${upgrade.bought ? text.bought : format(upgrade.cost)}
                 </button>
-                <div class="description">+${upgrade.power} cookies per click</div>
+                <div class="description">+${upgrade.power} ${text.upgradeDescription}</div>
             </div>
         `;
     });
@@ -390,15 +576,18 @@ function update() {
     rebirthUpgrades.forEach((upgrade, index) => {
         rebirthShop.innerHTML += `
             <div class="shop-item">
-                <strong>${upgrade.name}</strong>
+                <strong>${text.rebirthUpgrades[index][0]}</strong>
                 <button ${rebirthPoints < upgrade.cost || upgrade.bought ? "disabled" : ""}
                     onclick="buyRebirthUpgrade(${index})">
-                    ${upgrade.bought ? "Bought" : upgrade.cost + " RP"}
+                    ${upgrade.bought ? text.bought : upgrade.cost + " " + text.pointsText}
                 </button>
-                <div class="description">${upgrade.description}</div>
+                <div class="description">${text.rebirthUpgrades[index][1]}</div>
             </div>
         `;
     });
+
+    document.getElementById("saveStatus").textContent =
+        text.autoSave;
 }
 
 function saveGame() {
@@ -416,12 +605,11 @@ function saveGame() {
     };
 
     localStorage.setItem("cookieClickerSave", JSON.stringify(save));
-    document.getElementById("saveStatus").textContent = "Game saved!";
+    document.getElementById("saveStatus").textContent = t().saved;
 }
 
 function loadGame() {
     const saved = localStorage.getItem("cookieClickerSave");
-
     if (!saved) return;
 
     try {
@@ -458,7 +646,7 @@ function loadGame() {
 }
 
 function resetSave() {
-    if (!confirm("Are you sure you want to delete your entire save?")) return;
+    if (!confirm(t().confirmReset)) return;
 
     localStorage.removeItem("cookieClickerSave");
     location.reload();
@@ -473,7 +661,9 @@ setInterval(() => {
 
 setInterval(saveGame, 10000);
 
+loadTheme();
 loadGame();
+document.documentElement.lang = language;
 update();
 </script>
 
