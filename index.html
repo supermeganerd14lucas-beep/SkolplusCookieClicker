@@ -3,11 +3,69 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cookie Clicker</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #21170f;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #counter {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        #cookie {
+            font-size: 180px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+
+        #cookie:active {
+            transform: scale(0.9);
+        }
+    </style>
 </head>
+
 <body>
 
-<section class="panel cookie-panel"><div><div class="count" id="cookie-count">899.3K</div><div class="count-label">COOKIES BAKED</div><div class="cps" id="cps-count">1.12K cookies per second</div></div><div id="cookie-scene" role="button" tabindex="0" aria-label="Click the 3D cookie to bake cookies"><canvas data-engine="three.js r160" width="268" height="340" style="display: block;"></canvas></div><div class="click-hint">CLICK THE COOKIE • or press SPACE</div><div class="stats-row"><span>Per click <strong id="click-value">24</strong></span><span>Owned <strong id="building-total">33</strong></span><span>Lifetime <strong id="lifetime">1.01M</strong></span></div></section>
+    <div id="counter">0 cookies</div>
+
+    <div id="cookie" role="button" tabindex="0" aria-label="Click cookie">
+        🍪
+    </div>
+
+    <script>
+        let cookies = 0;
+
+        const cookie = document.getElementById("cookie");
+        const counter = document.getElementById("counter");
+
+        function clickCookie() {
+            cookies++;
+            counter.textContent = cookies.toLocaleString() + " cookies";
+        }
+
+        cookie.addEventListener("click", clickCookie);
+
+        cookie.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                clickCookie();
+            }
+        });
+    </script>
 
 </body>
 </html>
